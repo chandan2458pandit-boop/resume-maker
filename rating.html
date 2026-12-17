@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Rating</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#eef3f8;--card:#fff;--ink:#17212f;--muted:#607087;--line:#d7e0ea;--accent:#1f5fae;--accent2:#dceaff}
+:root[data-theme="dark"]{--bg:#11161d;--card:#1b222c;--ink:#e6ebf2;--muted:#abb5c2;--line:#384353;--accent:#7fb0f0;--accent2:#202d43;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top left,var(--accent2),transparent 32%),var(--bg);color:var(--ink);transition:.25s ease}.card{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 18px 50px #1b2b4322;animation:cardIn .55s ease-out}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.back{display:inline-flex;color:var(--accent);text-decoration:none;font-weight:800;transition:.2s ease}.back:hover{transform:translateX(-4px)}.theme-toggle{border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:7px 11px;font-weight:800;cursor:pointer;transition:.2s ease}.theme-toggle:hover{transform:translateY(-2px);border-color:var(--accent)}h1{margin:14px 0 6px;font-size:30px}p{color:var(--muted);margin:0 0 22px}.stars{display:flex;gap:8px;margin:8px 0 18px}.star{border:0;background:transparent;padding:2px;font-size:44px;line-height:1;color:#aeb7c4;cursor:pointer;transition:transform .18s ease,color .18s ease,text-shadow .18s ease}.star:hover,.star.active{color:#ffc14d;text-shadow:0 5px 14px rgba(255,193,77,.32);transform:scale(1.15) rotate(-4deg)}.star:active{transform:scale(.92)}.star:focus-visible{outline:3px solid var(--accent);border-radius:8px}label{display:block;font-weight:800;margin:14px 0 7px}textarea{width:100%;min-height:120px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:var(--card);color:var(--ink);transition:.2s ease}textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(31,95,174,.12)}.submit{width:100%;margin-top:16px;border:0;border-radius:12px;padding:13px;background:linear-gradient(135deg,#1f5fae,#557fd1);color:#fff;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(31,95,174,.22);transition:.2s ease}.submit:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(31,95,174,.32)}.submit:active{transform:translateY(0) scale(.98)}@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}@media(max-width:480px){body{padding:12px}.card{padding:20px}.star{font-size:38px}.top{align-items:flex-start}}
+*{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .2s ease}
+.thanks{display:none;text-align:center;padding:24px 0;animation:thanksIn .55s cubic-bezier(.2,.8,.2,1)}
+.thanks.show{display:block}.thanks .check{width:82px;height:82px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#def4e6;color:#18794e;font-size:44px;animation:checkPop .65s cubic-bezier(.2,1.4,.4,1)}
+.thanks h2{margin:8px 0}.thanks #again{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card);color:var(--ink);font-weight:800;cursor:pointer}
+.star.active{animation:starPop .25s ease}.submit:active{transform:scale(.98)!important}
+@keyframes thanksIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes checkPop{from{opacity:0;transform:scale(.35) rotate(-20deg)}to{opacity:1;transform:none}}@keyframes starPop{50%{transform:scale(1.28) rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+html.motion-off *,html.motion-off *::before,html.motion-off *::after{animation-play-state:paused!important;transition-duration:.01ms!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="top">
+    <a class="back" href="index.html">← Back to Resume Maker</a>
+    <button class="theme-toggle" id="themeToggle" type="button">🌙 Dark</button>
+  </div>
+  <div id="formView">
+    <h1>Customer Rating</h1>
+    <p>How was your experience using Resume Maker?</p>
+    <div class="stars" id="stars" aria-label="Choose a rating">
+      <button class="star" type="button" data-value="1" aria-label="1 star">★</button>
+      <button class="star" type="button" data-value="2" aria-label="2 stars">★</button>
+      <button class="star" type="button" data-value="3" aria-label="3 stars">★</button>
+      <button class="star" type="button" data-value="4" aria-label="4 stars">★</button>
+      <button class="star" type="button" data-value="5" aria-label="5 stars">★</button>
+    </div>
+    <label for="comment">Your comment</label>
+    <textarea id="comment" maxlength="500" placeholder="Tell us what you liked or how we can improve..."></textarea>
+    <button class="submit" id="submit" type="button">Submit rating</button>
+  </div>
+  <div class="thanks" id="thanks" role="status">
+    <div class="check">✓</div>
+    <h2>Thank you!</h2>
+    <p id="thanksText">We appreciate your feedback.</p>
+    <button id="again" type="button">Submit another response</button>
+  </div>
+</main>
+<script>
+let rating=0;
+const stars=[...document.querySelectorAll(".star")];
+function paint(value){stars.forEach((star,index)=>star.classList.toggle("active",index<value))}
+stars.forEach(star=>{
+ star.addEventListener("mouseenter",()=>paint(Number(star.dataset.value)));
+ star.addEventListener("click",()=>{rating=Number(star.dataset.value);paint(rating)});
+});
+document.getElementById("stars").addEventListener("mouseleave",()=>paint(rating));
+document.getElementById("submit").addEventListener("click",()=>{
+ if(!rating){document.getElementById("stars").setAttribute("aria-label","Please choose at least one star");stars[0].focus();return}
+ const comment=document.getElementById("comment").value.trim();
+ let saved=[];try{saved=JSON.parse(localStorage.getItem("customerRatings")||"[]")}catch(e){saved=[]}
+ saved.push({rating,comment,date:new Date().toISOString()});
+ try{localStorage.setItem("customerRatings",JSON.stringify(saved))}catch(e){}
+ document.getElementById("thanksText").textContent="Thank you for rating us "+rating+" out of 5 and for using Resume Maker.";
+ document.getElementById("formView").style.display="none";
+ document.getElementById("thanks").classList.add("show");
+ setTimeout(()=>{window.location.href="thankyou.html"},650);
+});
+document.getElementById("again").addEventListener("click",()=>{
+ rating=0;paint(0);document.getElementById("comment").value="";
+ document.getElementById("thanks").classList.remove("show");document.getElementById("formView").style.display="block";
+});
+const themeToggle=document.getElementById("themeToggle");
+function applyRatingTheme(theme){document.documentElement.dataset.theme=theme;themeToggle.textContent=theme=== "dark"?"☀️ Light":"🌙 Dark"}
+applyRatingTheme(localStorage.getItem("resumeTheme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+themeToggle.onclick=()=>{const theme=document.documentElement.dataset.theme=== "dark"?"light":"dark";localStorage.setItem("resumeTheme",theme);applyRatingTheme(theme)};
+document.documentElement.classList.toggle("motion-off",localStorage.getItem("resumeMotion")=== "off");
+window.location.replace("index.html#rating");
+</script>
+</body>
+</html>
