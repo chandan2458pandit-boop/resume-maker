@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS users(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  resume TEXT,
+  reset_hash TEXT,
+  reset_expires INTEGER,
+  reset_tries INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS ratings(
+  user_id INTEGER PRIMARY KEY REFERENCES users(id),
+  stars INTEGER NOT NULL CHECK(stars BETWEEN 1 AND 5),
+  comment TEXT NOT NULL DEFAULT ''
+);
